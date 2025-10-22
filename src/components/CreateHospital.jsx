@@ -1,6 +1,7 @@
 import React, { Component } from "react";
 import axios from "axios";
-import Global from "../../Global";
+import Global from "../Global";
+import { Navigate } from "react-router-dom";
 
 export default class CreateHospital extends Component {
     cajaId = React.createRef();
@@ -10,7 +11,8 @@ export default class CreateHospital extends Component {
     cajaCamas = React.createRef();
 
     state = {
-        mensaje: "",
+        //VARIABLE PARA SABER SI INSERTE
+        status: false,
     };
 
     insertHospital = event => {
@@ -30,7 +32,7 @@ export default class CreateHospital extends Component {
         };
         axios.post(Global.urlHospitales + request, hospital).then(response => {
             this.setState({
-                mensaje: "Hospital insertado: " + hospital.nombre,
+                status: true,
             });
         });
     };
@@ -38,14 +40,14 @@ export default class CreateHospital extends Component {
     render() {
         return (
             <div>
+                {this.state.status === true && <Navigate to="/hospitales" />}
                 <h1>Crear Hospital</h1>
-                <h3>{this.state.mensaje}</h3>
                 <form onSubmit={this.insertHospital}>
                     <label className="form-label">ID: </label>
                     <input className="form-control" ref={this.cajaId} />
                     <br />
                     <label className="form-label">Nombre: </label>
-                    <input  className="form-control"ref={this.cajaNombre} />
+                    <input className="form-control" ref={this.cajaNombre} />
                     <br />
                     <label className="form-label">Direccion: </label>
                     <input className="form-control" ref={this.cajaDireccion} />

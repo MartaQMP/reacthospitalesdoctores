@@ -1,7 +1,7 @@
 import React, { Component } from "react";
 import { NavLink } from "react-router-dom";
 import axios from "axios";
-import Global from "../../Global";
+import Global from "../Global";
 
 export default class MenuHospitales extends Component {
     state = {
@@ -51,8 +51,13 @@ export default class MenuHospitales extends Component {
                                     </NavLink>
                                 </li>
                                 <li className="nav-item">
-                                    <NavLink className="nav-link active" aria-current="page" to="/hospitales">
+                                    <NavLink className="nav-link active" aria-current="page" to="/create">
                                         Crear
+                                    </NavLink>
+                                </li>
+                                <li className="nav-item">
+                                    <NavLink className="nav-link active" aria-current="page" to="/hospitales">
+                                        Hospitales
                                     </NavLink>
                                 </li>
                                 <li className="nav-item dropdown">
